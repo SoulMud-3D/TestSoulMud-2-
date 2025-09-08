@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+body {
+    background: radial-gradient(circle at top left, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at top right, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.08), transparent 40%),
+                linear-gradient(90deg, #111, #222, #111);
+    color: khaki;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: bold;
+    font-stretch: 100%;
+    font-display: swap;
+    }
+
+    #intro {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top left, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at top right, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.08), transparent 40%),
+                linear-gradient(90deg, #111, #222, #111);
+    color: palegoldenrod;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 999;
+    }
+
+    #intro h1{
+    font-size: 3em;
+    animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow{
+    0%{
+    text-shadow:
+    0 0 5px #fff,
+    0 0 10px #FFD700;
+    }
+    100%{
+    text-shadow:
+    0 0 20px #FFD700,
+    0 0 40px #FFA500;
+    }
+    }
+
+
+
+    input[type="radio"]{
+    display:none;
+    }
+
+    .content{
+    background: radial-gradient(circle at top left, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at top right, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.08), transparent 40%),
+                linear-gradient(90deg, #111, #222, #111);
+    }
+
+    .tab-content{
+    display:none;
+    background: radial-gradient(circle at top left, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at top right, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.08), transparent 40%),
+                linear-gradient(90deg, #111, #222, #111);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top:15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .tabs label{
+    font-size: 20px;
+    padding:  8px 16px;
+    cursor: pointer;
+    color: moccasin;
+    border-right: 2px solid khaki;
+    transition: 0.3s;
+    font-weight: 500;
+    }
+
+    #tab1:checked ~.content #content1,
+    #tab2:checked ~.content #content2,
+    #tab3:checked ~.content #content3{
+    display:block
+    }
+
+    #tab1:checked ~.tabs label[for="tab1"],
+    #tab2:checked ~.tabs label[for="tab2"],
+    #tab3:checked ~.tabs label[for="tab3"]{
+    background-color: #111;
+    color: khaki;
+    font-weight: bold;
+    }
+
+
+.tabs{
+    display: flex;
+    background: radial-gradient(circle at top left, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at top right, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.08), transparent 40%),
+                radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.08), transparent 40%),
+                linear-gradient(90deg, #111, #222, #111);
+    border-bottom: 2px solid khaki;
+    border-top: 2px solid khaki;
+    border-right: 2px solid khaki;
+    border-left: 2px solid khaki;
+    }
+
+    .tabs label:hover{
+    background-color: #222;
+    color: khaki;
+    cursor: pointer;
+    animation: glow 2s infinite alternate;
+    transform: scale(1.05);
+    }
+
+
+
+    #main{
+    display: none;
+    }
+
+    #form-page{
+    background: linear-gradient(90deg,
+        rgba(90, 75, 0, 0.3) 0%,
+        #111 20%,
+        #111 80%,
+        rgba(90, 75, 0, 0.3) 100%);
+    color: khaki;
+    cursor: pointer;
+    height: 100vh;
+    width: 100vw;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    }
+
+    #order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    }
+
+    details{
+    display: block;
+    background-color: palegoldenrod;
+    padding: 10px;
+    margin: 8px;
+    color: #111;
+    border-radius: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    border: 4px solid white;
+    width: fit-content;
+    }
+
+    summary{
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 600;
+    font-stretch: 100%;
+    font-display: swap;
+    }
+
+
+    button{
+    align-self: start;
+    background-color: palegoldenrod;
+    color: black;
+    border: 2px solid white;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 12px;
+    font-weight: bold;
+    }
+
+    button:hover{
+    background-color: khaki;
+    color: black;
+    }
+
+    .theme-btn{
+    align-self: start;
+    background-color: palegoldenrod;
+    color: black;
+    border: 2px solid #111;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    }
+
+    .back-btn{
+    position: fixed;
+    top: 30px;
+    right: 0px;
+    background-color: transparent;
+    color: white;
+    border: none;
+    margin: 6px;
+    font-size: 36px;
+    cursor: pointer;
+    }
+
+    .back-btn:hover{
+    color: khaki;
+    background: transparent;
+    }
+
+
+    a{
+    color: palegoldenrod;
+    text-decoration: underline;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 2px;
+    margin: 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    }
+
+    a:hover{
+    background-color: #222;
+    color: khaki;
+    }
+
+    h3{
+    background: linear-gradient(45deg, #222, #111);
+    padding: 10px;
+    margin: 8px;
+    color: palegoldenrod;
+    font-size: 28px;
+    }
+
+    h2{
+    background-color: #222;
+    margin: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    color: palegoldenrod;
+    font-size: 32px;
+    }
+
+    h1{
+    background: linear-gradient(45deg, #222, #111);
+    margin: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    font-size: 36px;
+    color: khaki;
+    }
+
+    p{
+    background-color: #222;
+    padding: 10px;
+    border-radius: 12px;
+    margin: 8px;
+    font-size: 24px;
+    color: khaki;
+    font-weight: bold;
+    }
+
+    h1,h3,h2,p{
+    display: block;
+    width: fit-content;
+    }
+     .theme-btn, .buy-btn, button{
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .theme-btn:hover, .buy-btn:hover, button:hover {
+    animation: glow 2s infinite alternate;
+    transform: scale(1.05);
+    cursor: pointer;
+  }
+
+
+
+  .theme-btn::after, .buy-btn::after, button::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+    transition: all 0.5s ease;
+  }
+
+  .theme-btn:hover::after, .buy-btn:hover::after, button:hover::after {
+    left: 100%;
+  }
+
+
+img {
+    width: 300px;         /* задаем размер */
+    height: auto;         /* сохраняем пропорции */
+    display: block;       /* убираем лишние пробелы */
+    margin: 20px auto;    /* центрируем картинку */
+    border-radius: 15px;  /* скругленные углы */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3); /* тень */
+    transition: transform 0.3s, box-shadow 0.3s; /* плавный эффект при наведении */
+}
+      img.gradient-border {
+    border: 5px solid;
+    border-image-slice: 1;
+    border-width: 5px;
+    border-image-source: linear-gradient(45deg, #ff6a00, #ee0979);
+    border-radius: 10px;
+}
+  img.filter {
+    filter: grayscale(50%) contrast(120%) brightness(90%);
+    transition: filter 0.3s;
+}
+img.filter:hover {
+    filter: grayscale(0%) contrast(100%) brightness(100%);
+}
+
+  img.click-effect {
+    transition: transform 0.1s;
+  }
+  img.click-effect:active {
+    transform: scale(0.95); /* эффект нажатия */
+  }
+
+
+
+
+
+  </style>
+</head>
+<body>
+
+<div id="intro">
+    <h1>SoulMud 3-D</h1>
+    <p>Загрузка...</p>
+</div>
+
+<div id="main">
+<input type="radio" name="tabs" id="tab1" checked>
+<input type="radio" name="tabs" id="tab2">
+<input type="radio" name="tabs" id="tab3">
+
+<div class="tabs">
+  <label for="tab1">Главная</label>
+  <label for="tab2">3-D Модели</label>
+  <label for="tab3">О нас</label>
+</div>
+
+<div class="content">
+  <div class="tab-content" id="content1">
+    <div id="mainPage"></div>
+    <h1>SoulMud 3-D</h1>
+  <h2>Добро пожаловать в  SoulMud 3-D!</h2>
+    <p>Желаете приобрести качественные 3-D модели по выгодным ценам?</p>
+    <p>Вы в правильной локации!</p>
+  </div>
+  <div class="tab-content" id="content2">
+    <div id="modelsPage"></div>
+    <h1>3-D Модели на разные темы</h1>
+    <p>Выберите тему, чтобы увидеть доступные модели:</p>
+    <details>
+      <summary class="theme-btn">Игры</summary>
+      <button class="theme-btn" data-topic="Minecraft">Minecraft</button>
+      <button class="theme-btn" data-topic="ClashRoyale">Clash Royale</button>
+      <button class="theme-btn" data-topic="BrawlStars">Brawl Stars</button>
+    </details>
+      <details>
+       <summary class="theme-btn">Декор</summary>
+        <button class="theme-btn" data-topic="Decoration">Украшения</button>
+        <button class="theme-btn" data-topic="DecorativeObjects">Фигурки</button>
+        <button class="theme-btn" data-topic="Decoration for house">Украшения для дома</button>
+      </details>
+      <details>
+          <summary class="theme-btn">Логотипы</summary>
+          <button class="theme-btn" data-topic="FootballLogo">Эмблемы футбольных клубов</button>
+        <button class="theme-btn" data-topic="CarsLogo">Логотипы Машин</button>
+        <button class="theme-btn" data-topic="MultiLogo">Мультик-Логотипы</button>
+      </details>
+      <details>
+          <summary class="theme-btn">Разное</summary>
+          <button class="theme-btn" data-topic="Pranks">Пранки/Фейки</button>
+          <button class="theme-btn" data-topic="UseFull">Полезное</button>
+          <button class="theme-btn" data-topic="Toys">Игрушки</button>
+      </details>
+  </div>
+  <div class="tab-content" id="content3">
+    <div id="infoPage"></div>
+    <h1>SoulMud - Компания производящяя 3-D Модели.</h1>
+    <p>3-D принтер - bambulab a1 mini</p>
+    <h3>Наши соцсети и контакты</h3>
+    <p>@tkory7ko - Telegram</p>
+    <p>@tkory7ko - TikTok</p>
+    <p>@tkory7ko - Instagram</p>
+    <p>Также у нас есть дискорд сервер по программированию, благодаря которому, вы легко изучите ТГБОТА и базе программирования в целом</p>
+    <a href="https://discord.gg/SVgwkX97">Discord server</a>
+  </div>
+</div>
+
+<div class="page" id="form-page" style="display:none;">
+  <h1>Оформление заказа</h1>
+  <form id="order-form">
+    <input type="text" placeholder="Имя " id="user_name">
+    <input type="text" placeholder="Email" id="user_email">
+    <input type="text" placeholder="Телефон" id="user_phone">
+    <button type="submit" id="order">Оправить</button>
+  </form>
+    <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+
+
+<div class = "page" id="Minecraft-page" style="display:none;">
+  <h1>Модели на тему Minecraft:</h1>
+  <p>Выберите модель ниже, которую хотите приобрести:</p>
+    <button class="buy-btn" data-topic="Minecraft Model Gast">Купить</button>
+  <button class="buy-btn" data-topic="Minecraft Model Spider">Купить</button>
+  <button class="buy-btn" data-topic="Minecraft Model Panda">Купить</button>
+  <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+
+<div class="page" id="ClashRoyale-page" style="display:none;">
+    <h1>Модели на тему Clash Royale</h1>
+    <p>Выберите модель ниже, которую хотите приобрести:</p>
+    <button class="buy-btn" data-topic="Clash Royle Model Ice spirit">Купить</button>
+    <button class="buy-btn" data-topic="Clash Royale model Heal Spirit">Купить</button>
+    <button class="buy-btn" data-topic="Clash Royale model Bowler">Купить</button>
+    <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+
+<div class="page" id="BrawlStars-page" style="display:none;">
+    <h1>Модели на тему Brawl Stars</h1>
+    <p>Выберите модель ниже, котору хотите приобрести:</p>
+    <button class="buy-btn" data-topic="Brawl Stars Brawler Kit golden skin">Купить</button>
+    <button class="buy-btn" data-topic="Brawl Stars Brawler Kit">Купить</button>
+    <button class="buy-btn" data-topic="Brawl Stars Brawler Shade">Купить</button>
+    <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+
+<div class="page" id="Decoration-page" style="display:none;">
+    <h1>Модели на тему Украшения</h1>
+    <p>Выберите модель ниже, которую хотите приобрести:</p>
+    <button class="buy-btn" data-topic="Decoration Light Owl">Купить</button>
+    <button class="buy-btn" data-topic="Decoration luna lampa">Купить</button>
+    <button class="buy-btn" data-topic="Decoration lampa">Купить</button>
+    <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+
+<div class="page" id="DecorativeObjects-page" style="display:none;">
+    <h1>Модели на тему Фигурки</h1>
+    <p>Выберите модель ниже, которую хотите приобрести:</p>
+    <button class="buy-btn" data-topic="Model white Monkey">Купить</button>
+    <button class="buy-btn" data-topic="Model Night Fury Head">Купить</button>
+    <button class="buy-btn" data-topic="Model Ghost Booh">Купить</button>
+    <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+
+<div class="page" id="DecorationHouse-page" style="display:none;">
+    <h1>Модели на тему Украшения для дома</h1>
+    <p>Выберите модель ниже, которую хотите приобрести:</p>
+    <button class="buy-btn" data-topic="Decoration The Mac Vase">Купить</button>
+    <button class="buy-btn" data-topic="Decoration Modern Tray">Купить</button>
+    <button class="buy-btn" data-topic="Wall Decoration Cat">Купить</button>
+    <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+
+<div class="page" id="FootballLogo-page" style="display:none;">
+    <h1>Модели на тему Эмблемы футбольных клубов</h1>
+    <p>Выберите модель ниже, которую хотите приобрести:</p>
+    <button class="buy-btn" data-topic="Barcelona Logo">Купить</button>
+    <button class="buy-btn" data-topic="Real Mardid Logo">Купить</button>
+    <button class="buy-btn" data-topic="Liverpool Logo">Купить</button>
+    <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+
+<div class="page" id="CarsLogo-page" style="display:none;">
+    <h1>Модели на тему Логотипы машин</h1>
+    <p>Выберите модель ниже, которую хотите приобрести:</p>
+    <button class="buy-btn" data-topic="BMW Logo">Купить</button>
+    <button class="buy-btn" data-topic="Mercedes Logo">Купить</button>
+    <button class="buy-btn" data-topic="Audi Logo">Купить</button>
+    <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+
+
+<div class="page" id="MultiLogo-page" style="display:none;">
+    <h1>Модели на тему Мультик-Логотипы</h1>
+    <p>Выберите модель ниже, которую хотите приобрести:</p>
+    <button class="buy-btn" data-topic="Toothless Logo">Купить</button>
+    <button class="buy-btn" data-topic="SpongeBob Logo">Купить</button>
+    <button class="buy-btn" data-topic="McQueen Logo">Купить</button>
+    <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+
+<div class="page" id="Pranks-page" style="display:none;">
+    <h1>Модели на тему Пранков-Фейков</h1>
+    <p>Выберите модель ниже, которую хотите приобрести:</p>
+    <button class="buy-btn" data-topic="Fake Phone">Купить</button>
+    <button class="buy-btn" data-topic="Fake Knife">Купить</button>
+    <button class="buy-btn" data-topic="Fake Egg">Купить</button>
+    <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+
+<div class="page" id="UseFull-page" style="display:none;">
+    <h1>Модели на тему Полезное</h1>
+    <p>Выберите модель ниже, которую хотите приобрести:</p>
+    <button class="buy-btn" data-topic="Functional bag clip screw">Купить</button>
+    <button class="buy-btn" data-topic="Bottle Dryer">Купить</button>
+    <button class="buy-btn" data-topic="Tennis Ball Holder">Купить</button>
+    <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+
+<div class="page" id="Toys-page" style="display:none;">
+    <h1>Модели на тему Игрушки</h1>
+    <p>Выберите модель ниже, которую хотите приобрести:</p>
+    <button class="buy-btn" data-topic="Air Tennis Ball">Купить</button>
+    <button class="buy-btn" data-topic="Tung Tung Tung Sahur">Купить</button>
+    <button class="buy-btn" data-topic="Hulk Arms On Cat">Купить</button>
+    <button class="back-btn" onclick="goBackToThemes()" aria-label="Назад">←</button>
+</div>
+</div>
+<script>
+  const tg = window.Telegram?.WebApp;
+  const content = document.querySelector(".content");
+  const formPage = document.getElementById("form-page");
+  const orderForm = document.getElementById("order-form");
+
+  window.addEventListener ("load", () => {
+  const intro = document.getElementById("intro")
+  const main = document.getElementById("main")
+
+  setTimeout(() => {
+  intro.style.display="none";
+  main.style.display="block";
+  }, 4000);
+  });
+
+
+  let selectedModel = "";
+
+  document.querySelectorAll(".theme-btn").forEach(button =>{
+  button.addEventListener("click", function (){
+  const topic = this.dataset.topic;
+  const topicPage = document.getElementById(topic + "-page");
+
+  if (topicPage){
+  hideAllPages()
+  topicPage.style.display = "block";
+  }
+  });
+  });
+
+  document.querySelectorAll(".buy-btn").forEach(button => {
+  button.addEventListener("click", function () {
+
+    // Зберігаємо назву моделі, яку обрав користувач
+    selectedModel = this.dataset.topic;
+
+    // Переходимо на сторінку форми, ховаємо головний контент
+    content.style.display = "none";
+    formPage.style.display = "block";
+
+    // Якщо Telegram надав інформацію про користувача
+    if (tg?.initDataUnsafe?.user) {
+      const user = tg.initDataUnsafe.user;
+
+      // Вставляємо ім'я користувача в поле форми
+      document.getElementById("user_name").value =
+        user.first_name + " " + (user.last_name || "");
+    }
+  });
+});
+
+  orderForm.addEventListener("submit" , function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("user_name").value.trim();
+  const email = document.getElementById("user_email").value.trim();
+  const phone = document.getElementById("user_phone").value.trim();
+
+  if(!email.includes("@")){
+  alert("Email введено не правильно")
+  return;
+  }
+
+  if(phone.length < 7) {
+  alert("Номер телефону виведено не правильно")
+  return;
+  }
+
+  const data = {name, email, phone, model: selectedModel };
+  tg?.sendData(JSON.stringify(data));
+  tg?.close();
+  });
+
+  function hideAllPages() {
+  content.style.display="none";
+  formPage.style.display="none";
+  document.querySelectorAll(".page").forEach(p => p.style.display="none");
+  }
+
+function goBackToThemes() {
+  hideAllPages();
+  content.style.display="block";
+  document.getElementById("tab2").checked=true;
+  }
+
+
+  window.goBackToThemes = goBackToThemes;
+
+
+</script>
+</body>
+</html>
